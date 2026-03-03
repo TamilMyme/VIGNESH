@@ -1,0 +1,579 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="color-scheme" content="dark light" />
+    <title> VIGNESH Smart AI Personal Finance Tracker</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Font Awesome -->
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
+      referrerpolicy="no-referrer"
+    />
+
+    <link rel="stylesheet" href="style.css" />
+  </head>
+
+  <body>
+    <!-- App Loading Overlay -->
+    <div class="app-loader" id="appLoader" aria-hidden="false">
+      <div class="app-loader__card glass">
+        <div class="spinner" aria-label="Loading"></div>
+        <div class="app-loader__title"> VIGNESH Smart AI Personal Finance Tracker</div>
+        <div class="app-loader__sub">Preparing your dashboard…</div>
+      </div>
+    </div>
+
+    <!-- Ambient background -->
+    <div class="bg-ambient" aria-hidden="true">
+      <div class="orb orb--a"></div>
+      <div class="orb orb--b"></div>
+      <div class="orb orb--c"></div>
+      <div class="noise"></div>
+    </div>
+
+    <div class="app" id="appRoot">
+      <!-- Sidebar -->
+      <aside class="sidebar glass" id="sidebar" aria-label="Sidebar Navigation">
+        <div class="sidebar__top">
+          <a class="brand" href="#dashboard" aria-label="Smart AI Finance Home">
+            <span class="brand__logo" aria-hidden="true">
+              <i class="fa-solid fa-hexagon-nodes"></i>
+            </span>
+            <span class="brand__text">
+              <span class="brand__name"> VIGNESH Smart AI</span>
+              <span class="brand__tag">Finance Tracker</span>
+            </span>
+          </a>
+
+          <button
+            class="icon-btn sidebar__collapse"
+            id="sidebarCollapseBtn"
+            type="button"
+            data-tooltip="Collapse sidebar"
+            aria-label="Collapse sidebar"
+            aria-pressed="false"
+          >
+            <i class="fa-solid fa-angle-left"></i>
+          </button>
+        </div>
+
+        <nav class="nav" aria-label="Primary">
+          <a class="nav__item is-active" href="#dashboard">
+            <span class="nav__icon"><i class="fa-solid fa-grid-2"></i></span>
+            <span class="nav__label">Dashboard</span>
+          </a>
+          <a class="nav__item" href="#transactions">
+            <span class="nav__icon"><i class="fa-solid fa-receipt"></i></span>
+            <span class="nav__label">Transactions</span>
+          </a>
+          <a class="nav__item" href="#analytics">
+            <span class="nav__icon"><i class="fa-solid fa-chart-line"></i></span>
+            <span class="nav__label">Analytics</span>
+          </a>
+          <a class="nav__item" href="#goals">
+            <span class="nav__icon"><i class="fa-solid fa-bullseye"></i></span>
+            <span class="nav__label">Goals</span>
+          </a>
+          <a class="nav__item" href="#insights">
+            <span class="nav__icon"><i class="fa-solid fa-wand-magic-sparkles"></i></span>
+            <span class="nav__label">AI Insights</span>
+          </a>
+        </nav>
+
+        <div class="sidebar__bottom">
+          <div class="mini-card glass">
+            <div class="mini-card__row">
+              <div class="mini-card__title">Security</div>
+              <span class="pill pill--ok"><i class="fa-solid fa-shield"></i> Protected</span>
+            </div>
+            <div class="mini-card__desc">
+              Data stays on your device using <span class="muted">LocalStorage</span>.
+            </div>
+          </div>
+        </div>
+      </aside>
+
+      <!-- Main -->
+      <main class="main" id="main">
+        <!-- Topbar -->
+        <header class="topbar">
+          <div class="topbar__left">
+            <button
+              class="icon-btn topbar__menu"
+              id="mobileMenuBtn"
+              type="button"
+              aria-label="Open menu"
+              data-tooltip="Menu"
+            >
+              <i class="fa-solid fa-bars"></i>
+            </button>
+            <div class="topbar__title">
+              <div class="topbar__headline">Overview</div>
+              <div class="topbar__sub">A premium dashboard for smarter spending.</div>
+            </div>
+          </div>
+
+          <div class="topbar__right">
+            <div class="search glass" role="search">
+              <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
+              <input id="globalSearch" type="search" placeholder="Search transactions…" />
+              <kbd class="kbd" aria-hidden="true">Ctrl K</kbd>
+            </div>
+
+            <button
+              class="icon-btn"
+              id="themeToggle"
+              type="button"
+              aria-label="Toggle dark/light mode"
+              data-tooltip="Theme"
+            >
+              <i class="fa-solid fa-moon"></i>
+            </button>
+
+            <button class="icon-btn" type="button" data-tooltip="Notifications" aria-label="Notifications">
+              <i class="fa-regular fa-bell"></i>
+              <span class="dot" aria-hidden="true"></span>
+            </button>
+
+            <div class="profile glass" aria-label="Profile">
+              <div class="avatar" aria-hidden="true">
+                <i class="fa-solid fa-user-astronaut"></i>
+              </div>
+              <div class="profile__meta">
+                <div class="profile__name">Premium User</div>
+                <div class="profile__plan">Fintech Pro</div>
+              </div>
+              <button class="icon-btn icon-btn--sm" type="button" aria-label="Profile menu" data-tooltip="Profile menu">
+                <i class="fa-solid fa-chevron-down"></i>
+              </button>
+            </div>
+          </div>
+        </header>
+
+        <div class="content">
+          <!-- DASHBOARD -->
+          <section id="dashboard" class="section reveal">
+            <div class="section__head">
+              <div>
+                <h2 class="h2">Dashboard</h2>
+                <p class="p">Track income, expenses, and savings progress in real time.</p>
+              </div>
+              <div class="section__actions">
+                <button class="btn btn--ghost" id="seedDemoBtn" type="button">
+                  <i class="fa-solid fa-bolt"></i> Demo data
+                </button>
+                <button class="btn" id="exportBtn" type="button">
+                  <i class="fa-solid fa-file-arrow-down"></i> Export
+                </button>
+              </div>
+            </div>
+
+            <div class="grid grid--cards">
+              <article class="card metric glass" data-tilt>
+                <div class="metric__icon glow glow--income" aria-hidden="true">
+                  <i class="fa-solid fa-arrow-trend-up"></i>
+                </div>
+                <div class="metric__meta">
+                  <div class="metric__label">Total Income</div>
+                  <div class="metric__value">
+                    <span class="currency">₹</span><span id="totalIncomeCounter" data-counter="0">0</span>
+                  </div>
+                </div>
+                <div class="metric__hint">
+                  <span class="pill pill--soft"><i class="fa-solid fa-calendar"></i> This month</span>
+                </div>
+              </article>
+
+              <article class="card metric glass" data-tilt>
+                <div class="metric__icon glow glow--expense" aria-hidden="true">
+                  <i class="fa-solid fa-arrow-trend-down"></i>
+                </div>
+                <div class="metric__meta">
+                  <div class="metric__label">Total Expenses</div>
+                  <div class="metric__value">
+                    <span class="currency">₹</span><span id="totalExpenseCounter" data-counter="0">0</span>
+                  </div>
+                </div>
+                <div class="metric__hint">
+                  <span class="pill pill--soft"><i class="fa-solid fa-wallet"></i> Spending</span>
+                </div>
+              </article>
+
+              <article class="card metric glass" data-tilt>
+                <div class="metric__icon glow glow--balance" aria-hidden="true">
+                  <i class="fa-solid fa-piggy-bank"></i>
+                </div>
+                <div class="metric__meta">
+                  <div class="metric__label">Remaining Balance</div>
+                  <div class="metric__value">
+                    <span class="currency">₹</span><span id="balanceCounter" data-counter="0">0</span>
+                  </div>
+                </div>
+                <div class="metric__hint">
+                  <span class="pill pill--soft"><i class="fa-solid fa-sparkles"></i> Net</span>
+                </div>
+              </article>
+
+              <article class="card metric glass" data-tilt>
+                <div class="metric__icon glow glow--goal" aria-hidden="true">
+                  <i class="fa-solid fa-bullseye"></i>
+                </div>
+                <div class="metric__meta">
+                  <div class="metric__label">Goal Progress</div>
+                  <div class="metric__value">
+                    <span id="goalPctCounter" data-counter="0">0</span><span class="unit">%</span>
+                  </div>
+                </div>
+                <div class="metric__hint">
+                  <span class="pill pill--soft"><i class="fa-solid fa-flag-checkered"></i> Monthly</span>
+                </div>
+              </article>
+            </div>
+
+            <div class="grid grid--two">
+              <article class="card glass reveal">
+                <div class="card__head">
+                  <div>
+                    <div class="card__title">Quick Add Transaction</div>
+                    <div class="card__sub">Income or expense — saved instantly.</div>
+                  </div>
+                  <span class="pill pill--soft"><i class="fa-solid fa-circle-info"></i> Validates inputs</span>
+                </div>
+
+                <form id="txForm" class="form" autocomplete="off" novalidate>
+                  <div class="form__row">
+                    <label class="field">
+                      <span class="field__label">Title</span>
+                      <div class="field__control glass">
+                        <i class="fa-regular fa-pen-to-square" aria-hidden="true"></i>
+                        <input id="titleInput" type="text" placeholder="e.g., Grocery, Salary, Rent" maxlength="60" required />
+                      </div>
+                      <div class="field__error" id="titleError" aria-live="polite"></div>
+                    </label>
+                  </div>
+
+                  <div class="form__grid">
+                    <label class="field">
+                      <span class="field__label">Amount</span>
+                      <div class="field__control glass">
+                        <i class="fa-solid fa-indian-rupee-sign" aria-hidden="true"></i>
+                        <input id="amountInput" type="number" placeholder="0" min="1" step="1" required />
+                      </div>
+                      <div class="field__error" id="amountError" aria-live="polite"></div>
+                    </label>
+
+                    <label class="field">
+                      <span class="field__label">Category</span>
+                      <div class="field__control glass">
+                        <i class="fa-solid fa-tags" aria-hidden="true"></i>
+                        <select id="categoryInput" required>
+                          <option value="" selected disabled>Select category</option>
+                          <option>Food</option>
+                          <option>Travel</option>
+                          <option>Shopping</option>
+                          <option>Bills</option>
+                          <option>Salary</option>
+                          <option>Others</option>
+                        </select>
+                      </div>
+                      <div class="field__error" id="categoryError" aria-live="polite"></div>
+                    </label>
+                  </div>
+
+                  <div class="form__grid">
+                    <div class="field">
+                      <span class="field__label">Type</span>
+                      <div class="segmented glass" role="group" aria-label="Transaction type">
+                        <button class="segmented__btn is-active" type="button" data-type="income">
+                          <i class="fa-solid fa-plus"></i> Income
+                        </button>
+                        <button class="segmented__btn" type="button" data-type="expense">
+                          <i class="fa-solid fa-minus"></i> Expense
+                        </button>
+                      </div>
+                      <div class="field__help">Switch between income and expense.</div>
+                    </div>
+
+                    <label class="field">
+                      <span class="field__label">Date</span>
+                      <div class="field__control glass">
+                        <i class="fa-regular fa-calendar" aria-hidden="true"></i>
+                        <input id="dateInput" type="date" required />
+                      </div>
+                      <div class="field__error" id="dateError" aria-live="polite"></div>
+                    </label>
+                  </div>
+
+                  <div class="form__actions">
+                    <button class="btn btn--ghost" id="resetBtn" type="button">
+                      <i class="fa-solid fa-rotate-left"></i> Reset
+                    </button>
+                    <button class="btn" id="addBtn" type="submit">
+                      <i class="fa-solid fa-circle-plus"></i> Add Transaction
+                    </button>
+                  </div>
+
+                  <div class="toast" id="formToast" role="status" aria-live="polite" aria-atomic="true"></div>
+                </form>
+              </article>
+
+              <article class="card glass reveal" id="insights">
+                <div class="card__head">
+                  <div>
+                    <div class="card__title">
+                      <i class="fa-solid fa-wand-magic-sparkles accent"></i> AI Insight Panel
+                    </div>
+                    <div class="card__sub">Rule-based suggestions based on your spending patterns.</div>
+                  </div>
+                  <span class="pill pill--ai" data-tooltip="No backend. Runs locally.">
+                    <i class="fa-solid fa-microchip"></i> Local AI
+                  </span>
+                </div>
+
+                <div class="insights" id="insightList" aria-live="polite"></div>
+              </article>
+            </div>
+          </section>
+
+          <!-- TRANSACTIONS -->
+          <section id="transactions" class="section reveal">
+            <div class="section__head">
+              <div>
+                <h2 class="h2">Transaction History</h2>
+                <p class="p">Search, filter, and manage your entries — saved across reloads.</p>
+              </div>
+              <div class="section__actions">
+                <div class="filters glass">
+                  <div class="filters__item">
+                    <i class="fa-solid fa-filter" aria-hidden="true"></i>
+                    <select id="typeFilter" aria-label="Filter by type">
+                      <option value="all" selected>All</option>
+                      <option value="income">Income</option>
+                      <option value="expense">Expense</option>
+                    </select>
+                  </div>
+                  <div class="filters__divider"></div>
+                  <div class="filters__item">
+                    <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
+                    <input id="tableSearch" type="search" placeholder="Search by title/category…" />
+                  </div>
+                </div>
+
+                <button class="btn btn--danger" id="clearAllBtn" type="button">
+                  <i class="fa-solid fa-trash-can"></i> Clear All
+                </button>
+              </div>
+            </div>
+
+            <article class="card glass">
+              <div class="table-wrap">
+                <table class="table" aria-label="Transaction table">
+                  <thead>
+                    <tr>
+                      <th>Title</th>
+                      <th>Category</th>
+                      <th>Date</th>
+                      <th class="right">Amount</th>
+                      <th>Type</th>
+                      <th class="right">Action</th>
+                    </tr>
+                  </thead>
+                  <tbody id="txTbody"></tbody>
+                </table>
+              </div>
+
+              <div class="empty" id="emptyState" hidden>
+                <div class="empty__illus" aria-hidden="true">
+                  <svg viewBox="0 0 520 240" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <defs>
+                      <linearGradient id="g1" x1="0" y1="0" x2="520" y2="240" gradientUnits="userSpaceOnUse">
+                        <stop stop-color="var(--accent-1)" stop-opacity="0.9" />
+                        <stop offset="1" stop-color="var(--accent-2)" stop-opacity="0.9" />
+                      </linearGradient>
+                      <linearGradient id="g2" x1="0" y1="0" x2="0" y2="240" gradientUnits="userSpaceOnUse">
+                        <stop stop-color="#ffffff" stop-opacity="0.20" />
+                        <stop offset="1" stop-color="#ffffff" stop-opacity="0.03" />
+                      </linearGradient>
+                    </defs>
+                    <rect x="28" y="26" width="464" height="188" rx="20" fill="url(#g2)" stroke="rgba(255,255,255,0.10)" />
+                    <path d="M62 168C140 94 202 165 260 118C318 71 368 130 458 72" stroke="url(#g1)" stroke-width="8" stroke-linecap="round" />
+                    <circle cx="62" cy="168" r="8" fill="url(#g1)" />
+                    <circle cx="260" cy="118" r="8" fill="url(#g1)" />
+                    <circle cx="458" cy="72" r="8" fill="url(#g1)" />
+                    <path d="M96 78H230" stroke="rgba(255,255,255,0.12)" stroke-width="10" stroke-linecap="round" />
+                    <path d="M96 110H330" stroke="rgba(255,255,255,0.10)" stroke-width="10" stroke-linecap="round" />
+                    <path d="M96 142H290" stroke="rgba(255,255,255,0.08)" stroke-width="10" stroke-linecap="round" />
+                  </svg>
+                </div>
+                <div class="empty__title">No transactions yet</div>
+                <div class="empty__sub">Add your first entry to unlock analytics and AI insights.</div>
+                <div class="empty__actions">
+                  <a class="btn" href="#dashboard"><i class="fa-solid fa-circle-plus"></i> Add from Dashboard</a>
+                </div>
+              </div>
+
+              <div class="empty empty--mini" id="noResults" hidden>
+                <div class="empty__title">No matching results</div>
+                <div class="empty__sub">Try a different search keyword or change the type filter.</div>
+              </div>
+            </article>
+          </section>
+
+          <!-- ANALYTICS -->
+          <section id="analytics" class="section reveal">
+            <div class="section__head">
+              <div>
+                <h2 class="h2">Analytics</h2>
+                <p class="p">Animated charts built with pure Canvas + CSS bars (no libraries).</p>
+              </div>
+              <div class="section__actions">
+                <span class="pill pill--soft" id="chartRangePill">
+                  <i class="fa-solid fa-calendar-days"></i> Month view
+                </span>
+              </div>
+            </div>
+
+            <div class="grid grid--three">
+              <article class="card glass reveal">
+                <div class="card__head">
+                  <div>
+                    <div class="card__title">Income vs Expense</div>
+                    <div class="card__sub">Comparison for the current month</div>
+                  </div>
+                  <button class="icon-btn icon-btn--sm" type="button" id="refreshChartsBtn" data-tooltip="Refresh charts" aria-label="Refresh charts">
+                    <i class="fa-solid fa-arrows-rotate"></i>
+                  </button>
+                </div>
+                <canvas id="compareChart" class="canvas" width="520" height="260" aria-label="Income vs Expense chart"></canvas>
+                <div class="legend">
+                  <span class="legend__item"><span class="dot dot--income"></span> Income</span>
+                  <span class="legend__item"><span class="dot dot--expense"></span> Expense</span>
+                </div>
+              </article>
+
+              <article class="card glass reveal">
+                <div class="card__head">
+                  <div>
+                    <div class="card__title">Monthly Expense Breakdown</div>
+                    <div class="card__sub">Last 6 months (animated bars)</div>
+                  </div>
+                  <span class="pill pill--soft"><i class="fa-solid fa-chart-column"></i> Bar</span>
+                </div>
+                <canvas id="monthlyChart" class="canvas" width="520" height="260" aria-label="Monthly expense breakdown chart"></canvas>
+              </article>
+
+              <article class="card glass reveal">
+                <div class="card__head">
+                  <div>
+                    <div class="card__title">Category Breakdown</div>
+                    <div class="card__sub">This month by category</div>
+                  </div>
+                  <span class="pill pill--soft"><i class="fa-solid fa-layer-group"></i> Smart</span>
+                </div>
+                <div class="bars" id="categoryBars" aria-label="Category bars"></div>
+              </article>
+            </div>
+          </section>
+
+          <!-- GOALS -->
+          <section id="goals" class="section reveal">
+            <div class="section__head">
+              <div>
+                <h2 class="h2">Monthly Budget Goal</h2>
+                <p class="p">Set a savings goal and track progress automatically.</p>
+              </div>
+            </div>
+
+            <div class="grid grid--two">
+              <article class="card glass reveal">
+                <div class="card__head">
+                  <div>
+                    <div class="card__title">Set Monthly Savings Goal</div>
+                    <div class="card__sub">Stored locally, updates with each transaction.</div>
+                  </div>
+                  <span class="pill pill--soft"><i class="fa-solid fa-lock"></i> Local</span>
+                </div>
+
+                <div class="goal">
+                  <label class="field">
+                    <span class="field__label">Goal Amount</span>
+                    <div class="field__control glass">
+                      <i class="fa-solid fa-bullseye" aria-hidden="true"></i>
+                      <input id="goalInput" type="number" min="0" step="1" placeholder="e.g., 25000" />
+                    </div>
+                    <div class="field__help">Tip: Set a realistic target for the month.</div>
+                  </label>
+                  <div class="goal__actions">
+                    <button class="btn" id="saveGoalBtn" type="button">
+                      <i class="fa-solid fa-floppy-disk"></i> Save Goal
+                    </button>
+                    <button class="btn btn--ghost" id="resetGoalBtn" type="button">
+                      <i class="fa-solid fa-eraser"></i> Reset Goal
+                    </button>
+                  </div>
+                </div>
+              </article>
+
+              <article class="card glass reveal">
+                <div class="card__head">
+                  <div>
+                    <div class="card__title">Progress</div>
+                    <div class="card__sub">Savings this month vs your goal</div>
+                  </div>
+                  <span class="pill pill--soft" id="goalStatusPill">
+                    <i class="fa-solid fa-gauge-high"></i> Live
+                  </span>
+                </div>
+
+                <div class="progress">
+                  <div class="progress__row">
+                    <div class="progress__label">
+                      Saved: <span class="mono">₹</span><span id="savedValue" class="mono">0</span>
+                    </div>
+                    <div class="progress__label right">
+                      Goal: <span class="mono">₹</span><span id="goalValue" class="mono">0</span>
+                    </div>
+                  </div>
+
+                  <div class="progress__bar glass" aria-label="Goal progress bar">
+                    <div class="progress__fill" id="goalFill" style="width: 0%"></div>
+                  </div>
+
+                  <div class="progress__row">
+                    <div class="progress__msg" id="goalMessage">Set a goal to start tracking.</div>
+                    <div class="progress__pct mono" id="goalPct">0%</div>
+                  </div>
+                </div>
+              </article>
+            </div>
+          </section>
+
+          <footer class="footer">
+            <div class="footer__left">
+              <span class="pill pill--soft"><i class="fa-solid fa-circle-check"></i> Offline-ready</span>
+              <!-- <span class="muted">Built with HTML, CSS, and Vanilla JavaScript</span> -->
+            </div>
+            <a class="footer__right" href="#dashboard">Back to top <i class="fa-solid fa-arrow-up"></i></a>
+          </footer>
+        </div>
+      </main>
+    </div>
+
+    <!-- Mobile overlay -->
+    <div class="overlay" id="overlay" hidden></div>
+
+    <script src="script.js"></script>
+  </body>
+</html>
+
